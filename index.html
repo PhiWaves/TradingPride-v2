@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketPulse Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="MarketPulse home">
+        <span class="brand-mark"></span>
+        <div>
+          <strong>MarketPulse</strong>
+          <span>Research Terminal</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#home" data-route="home" class="nav-link is-active">Home</a>
+        <a href="#about" data-route="about" class="nav-link">About</a>
+        <a href="#research" data-route="research" class="nav-link">Research</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <label class="language-picker">
+          <span class="sr-only">Language</span>
+          <select id="languageSelect" aria-label="Select language">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+          </select>
+        </label>
+        <button class="ghost-button" id="loginButton" type="button">Login</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="page is-visible" data-page="home">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i18n="heroEyebrow">India-focused market intelligence</p>
+            <h1 data-i18n="heroTitle">Trade, research, and monitor NSE, MCX, and Sensex movements from one clean dashboard.</h1>
+            <p class="hero-text" data-i18n="heroText">
+              A TradingView-inspired frontend for traders and analysts with live market cards, chart automation, multilingual access, and a research library for videos and files.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#research" data-i18n="heroPrimary">Open research hub</a>
+              <a class="secondary-button" href="#about" data-i18n="heroSecondary">See platform overview</a>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="terminal-card">
+              <div class="terminal-header">
+                <span class="status-pill">LIVE</span>
+                <span>Auto refresh: 60s</span>
+              </div>
+              <div id="marketHighlights" class="highlight-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="marketsEyebrow">Markets at a glance</p>
+              <h2 data-i18n="marketsTitle">Realtime watchlist with research-first context</h2>
+            </div>
+            <button id="refreshButton" class="ghost-button" type="button">Refresh now</button>
+          </div>
+          <div id="watchlist" class="watchlist-grid"></div>
+        </section>
+
+        <section class="section-block chart-layout">
+          <div class="chart-card chart-card-large">
+            <div class="section-heading compact">
+              <div>
+                <p class="eyebrow" data-i18n="chartEyebrow">Chart engine</p>
+                <h2 data-i18n="chartTitle">Adaptive pulse chart</h2>
+              </div>
+              <div class="legend-row">
+                <span class="legend legend-positive">NSE</span>
+                <span class="legend legend-accent">Sensex</span>
+                <span class="legend legend-warning">MCX</span>
+              </div>
+            </div>
+            <canvas id="marketChart" width="900" height="360" aria-label="Market chart"></canvas>
+          </div>
+
+          <div class="chart-card insights-card">
+            <p class="eyebrow" data-i18n="insightsEyebrow">Automation layer</p>
+            <h3 data-i18n="insightsTitle">API pipeline for exchange feeds</h3>
+            <ul class="feature-list">
+              <li data-i18n="insight1">NSE index adapter with direct endpoint and proxy-ready fallback.</li>
+              <li data-i18n="insight2">MCX commodity cards prepared for market watch syncing.</li>
+              <li data-i18n="insight3">Sensex block ready for BSE-backed updates.</li>
+              <li data-i18n="insight4">Graceful demo data when the browser is blocked by CORS or feed licensing.</li>
+            </ul>
+            <div class="api-box">
+              <p class="api-label">Suggested backend route</p>
+              <code>/api/markets/india?symbols=nifty50,sensex,crudeoil,gold</code>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="about" class="page" data-page="about">
+        <section class="section-block about-grid">
+          <div class="about-card">
+            <p class="eyebrow" data-i18n="aboutEyebrow">About the platform</p>
+            <h2 data-i18n="aboutTitle">Built for research teams, trading desks, and market educators.</h2>
+            <p data-i18n="aboutText1">
+              This interface is designed to feel like a modern market terminal: dense but readable, fast to scan, and ready for charts, watchlists, reports, and educational media.
+            </p>
+            <p data-i18n="aboutText2">
+              It supports multilingual navigation, a login flow, content management sections for research material, and a chart layer you can connect to official or licensed exchange data.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <p class="eyebrow" data-i18n="stackEyebrow">What is included</p>
+            <div class="metric-stack">
+              <article>
+                <strong>01</strong>
+                <h3 data-i18n="stack1Title">TradingView-inspired shell</h3>
+                <p data-i18n="stack1Text">Hero dashboard, market widgets, dark terminal cards, and responsive chart areas.</p>
+              </article>
+              <article>
+                <strong>02</strong>
+                <h3 data-i18n="stack2Title">Research workspace</h3>
+                <p data-i18n="stack2Text">Featured videos, downloadable files, editorial highlights, and topic filters.</p>
+              </article>
+              <article>
+                <strong>03</strong>
+                <h3 data-i18n="stack3Title">Exchange integration model</h3>
+                <p data-i18n="stack3Text">Client-side adapters plus proxy-ready hooks for NSE, MCX, and Sensex sources.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="research" class="page" data-page="research">
+        <section class="section-block">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" data-i18n="researchEyebrow">Research hub</p>
+              <h2 data-i18n="researchTitle">Publish video briefings and market files in one searchable space</h2>
+            </div>
+            <div class="pill-row">
+              <span class="tag">Equities</span>
+              <span class="tag">Commodities</span>
+              <span class="tag">Macro</span>
+            </div>
+          </div>
+
+          <div id="researchGrid" class="research-grid"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="loginModal" class="login-modal">
+    <form method="dialog" class="login-card" id="loginForm">
+      <div class="section-heading compact">
+        <div>
+          <p class="eyebrow">Access</p>
+          <h2>Sign in to MarketPulse</h2>
+        </div>
+        <button class="icon-button" type="submit" aria-label="Close login dialog">x</button>
+      </div>
+      <label>
+        <span>Email</span>
+        <input type="email" id="emailInput" placeholder="analyst@marketpulse.ai" required>
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" placeholder="********" required>
+      </label>
+      <button class="primary-button submit-button" type="submit">Continue</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
